@@ -1,0 +1,412 @@
+/* ==========================================================================
+   Portfólio Acadêmico — Yasmin Silva
+   Índice
+   1. Tokens (cores e variáveis)   7. Campos editáveis
+   2. Base                        8. Botões
+   3. Decoração (flores)          9. Mídia e foto de perfil
+   4. Cabeçalho e navegação      10. Controles flutuantes
+   5. Layout principal e hero    11. Janela de backup
+   6. Cards, divisor e grade     12. Acessibilidade
+   ========================================================================== */
+
+
+/* 1. TOKENS ================================================================ */
+:root {
+  --bg: #FFF0F5;
+  --bg2: #FFE4E1;
+  --pk: #C71585;
+  --pk2: #8B0A50;
+  --card: #fff;
+  --ink: #4a1630;
+  --mut: #8a5470;
+  --line: #f3bfd6;
+  --flw: #C71585;
+  --on: #fff; /* texto sobre fundo --pk */
+  --f: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%27-50 -50 100 100%27%3E%3Cg%3E%3Cellipse cy=%27-26%27 rx=%2715%27 ry=%2724%27/%3E%3Cellipse cy=%27-26%27 rx=%2715%27 ry=%2724%27 transform=%27rotate(72)%27/%3E%3Cellipse cy=%27-26%27 rx=%2715%27 ry=%2724%27 transform=%27rotate(144)%27/%3E%3Cellipse cy=%27-26%27 rx=%2715%27 ry=%2724%27 transform=%27rotate(216)%27/%3E%3Cellipse cy=%27-26%27 rx=%2715%27 ry=%2724%27 transform=%27rotate(288)%27/%3E%3C/g%3E%3C/svg%3E"); /* flor usada como máscara */
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Tema escuro: automático ou forçado por data-theme="dark" */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #2a0f1e; --bg2: #3a1428; --card: #36182b; --ink: #ffe4ef;
+    --mut: #e0aac6; --line: #6b2b50; --pk: #ff8cc6; --pk2: #ffb3d8;
+    --flw: #ff8cc6; --on: #2a0f1e;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #2a0f1e; --bg2: #3a1428; --card: #36182b; --ink: #ffe4ef;
+  --mut: #e0aac6; --line: #6b2b50; --pk: #ff8cc6; --pk2: #ffb3d8;
+  --flw: #ff8cc6; --on: #2a0f1e;
+}
+
+
+/* 2. BASE ================================================================== */
+* { box-sizing: border-box; }
+
+html { scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 70px); }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(160deg, var(--bg), var(--bg2));
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: Quicksand, system-ui, sans-serif;
+  line-height: 1.65;
+}
+
+/* Faixa sob a barra de status do celular */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 30;
+  background: var(--bg2);
+}
+
+h1, h2, h3 {
+  font-family: "Playfair Display", Georgia, serif;
+  color: var(--pk2);
+  line-height: 1.2;
+  margin: 0 0 .5rem;
+}
+
+.sprite { position: absolute; width: 0; height: 0; }
+.crumb { color: var(--mut); font-size: .85rem; }
+.crumb a { color: inherit; }
+
+
+/* 3. DECORAÇÃO (FLORES) ==================================================== */
+.corner {
+  position: fixed;
+  z-index: 0;
+  pointer-events: none;
+  color: var(--flw);
+  opacity: .16;
+}
+.corner svg { width: 100%; height: 100%; }
+.corner--tl { top: 50px; left: -40px; width: 170px; height: 170px; }
+.corner--tr { top: 120px; right: -30px; width: 110px; height: 110px; transform: rotate(30deg); }
+.corner--bl { bottom: -40px; left: -20px; width: 140px; height: 140px; transform: rotate(15deg); }
+.corner--br { bottom: -50px; right: -50px; width: 200px; height: 200px; }
+
+
+/* 4. CABEÇALHO E NAVEGAÇÃO ================================================= */
+.site-header {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 20;
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 2px solid var(--line);
+}
+
+.bar {
+  max-width: 1100px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  padding: .5rem 1rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  white-space: nowrap;
+  text-decoration: none;
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+  color: var(--pk2);
+}
+.brand svg { width: 26px; height: 26px; color: var(--pk); }
+
+nav {
+  display: flex;
+  flex: 1;
+  gap: .3rem;
+  padding: .2rem 0;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+nav a {
+  white-space: nowrap;
+  text-decoration: none;
+  color: var(--pk2);
+  font-weight: 600;
+  font-size: .85rem;
+  padding: .35rem .8rem;
+  border-radius: 99px;
+  border: 1.5px solid transparent;
+}
+nav a:hover { border-color: var(--line); }
+nav a.on { background: var(--pk); color: var(--on); }
+
+
+/* 5. LAYOUT PRINCIPAL E HERO =============================================== */
+main {
+  position: relative;
+  z-index: 1;
+  max-width: 1000px;
+  margin: auto;
+  padding: 1.5rem 1rem 7rem;
+}
+
+.hero {
+  position: relative;
+  text-align: center;
+  padding: 2.5rem 1rem;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 28px;
+  box-shadow: 0 8px 30px rgba(199, 21, 133, .12);
+  overflow: hidden;
+}
+.hero h1 { font-size: clamp(2rem, 6vw, 3.4rem); }
+.hero .fl { position: absolute; color: var(--flw); opacity: .22; }
+.fl--tl { left: -20px; top: -20px; width: 120px; height: 120px; }
+.fl--tr { right: -15px; top: 30px; width: 80px; height: 80px; }
+.fl--br { right: 20px; bottom: -25px; width: 110px; height: 110px; }
+.fl--bl { left: 25px; bottom: -15px; width: 70px; height: 70px; }
+
+
+/* 6. CARDS, DIVISOR E GRADE DE DISCIPLINAS ================================= */
+.card {
+  position: relative;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: 20px;
+  padding: 1.2rem 1.3rem;
+  margin: 1.1rem 0;
+}
+.card::after { /* florzinha no canto do card */
+  content: "";
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  width: 22px;
+  height: 22px;
+  opacity: .5;
+  background: var(--pk);
+  -webkit-mask: var(--f) center/contain no-repeat;
+  mask: var(--f) center/contain no-repeat;
+}
+.card h3 {
+  font-size: 1.2rem;
+  padding-bottom: .35rem;
+  padding-right: 1.8rem;
+  border-bottom: 2px dotted var(--line);
+}
+.card--center { text-align: center; }
+
+.div {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  color: var(--pk);
+  margin: 1.8rem 0;
+}
+.div::before, .div::after {
+  content: "";
+  flex: 1;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--pk), transparent);
+  opacity: .5;
+}
+.div svg { width: 26px; height: 26px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: .9rem;
+}
+.sc {
+  display: block;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: 18px;
+  padding: 1rem;
+  transition: transform .2s, border-color .2s;
+}
+.sc:hover { transform: translateY(-3px); border-color: var(--pk); }
+.sc b { display: block; font-family: "Playfair Display", serif; color: var(--pk2); }
+.sc span { font-size: .8rem; color: var(--mut); }
+
+
+/* 7. CAMPOS EDITÁVEIS ====================================================== */
+.ed {
+  min-height: 2.6rem;
+  padding: .5rem .7rem;
+  border: 1.5px solid transparent;
+  border-radius: 12px;
+  outline: none;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.ed.big { min-height: 7rem; }
+.ed:empty::before {
+  content: attr(data-ph);
+  color: var(--mut);
+  opacity: .7;
+  font-style: italic;
+}
+
+/* Visível apenas no Modo Edição (body.edit) */
+.edit .ed {
+  border: 1.5px dashed var(--pk);
+  background: color-mix(in srgb, var(--bg) 60%, transparent);
+  cursor: text;
+}
+.edit .ed:focus {
+  border-style: solid;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--pk) 25%, transparent);
+}
+
+.tools, .modal-actions { gap: .5rem; flex-wrap: wrap; margin-top: .4rem; }
+.tools { display: none; }
+.edit .tools, .modal-actions { display: flex; }
+.tools--center { justify-content: center; }
+
+
+/* 8. BOTÕES ================================================================ */
+.btn {
+  font: inherit;
+  font-weight: 600;
+  font-size: .85rem;
+  cursor: pointer;
+  padding: .3rem .85rem;
+  border-radius: 99px;
+  border: 1.5px solid var(--pk);
+  background: transparent;
+  color: var(--pk2);
+}
+.btn.p { background: var(--pk); color: var(--on); }
+
+
+/* 9. MÍDIA E FOTO DE PERFIL ================================================ */
+.media { display: flex; flex-wrap: wrap; gap: .6rem; margin: .6rem 0; }
+.media .it { position: relative; }
+.media a.lk {
+  background: var(--bg2);
+  border: 1.5px solid var(--line);
+  border-radius: 99px;
+  padding: .25rem .8rem;
+  color: var(--pk2);
+  font-weight: 600;
+  font-size: .85rem;
+  text-decoration: none;
+}
+.media img {
+  display: block;
+  height: 110px;
+  max-width: 100%;
+  border-radius: 12px;
+  border: 2px solid var(--line);
+}
+
+.x { /* botão de remover item (só no Modo Edição) */
+  display: none;
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 22px;
+  height: 22px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--pk2);
+  color: #fff;
+  cursor: pointer;
+  line-height: 1;
+}
+.edit .x { display: block; }
+
+.photo {
+  display: grid;
+  place-items: center;
+  width: 170px;
+  height: 170px;
+  margin: 0 auto 1rem;
+  border: 4px solid var(--pk);
+  border-radius: 50%;
+  background: var(--bg2) center/cover;
+  color: var(--pk);
+  box-shadow: 0 0 0 8px var(--bg2);
+}
+.photo svg { width: 70px; opacity: .6; }
+
+
+/* 10. CONTROLES FLUTUANTES ================================================= */
+.fab {
+  position: fixed;
+  right: 1rem;
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  z-index: 25;
+  padding: .7rem 1.1rem;
+  font-size: .95rem;
+  box-shadow: 0 6px 20px rgba(139, 10, 80, .35);
+}
+
+.dock {
+  display: none;
+  position: fixed;
+  left: 1rem;
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  z-index: 25;
+  align-items: center;
+  gap: .4rem;
+  padding: .35rem .6rem;
+  background: var(--card);
+  border: 1.5px solid var(--pk);
+  border-radius: 99px;
+}
+.edit .dock { display: flex; }
+#st { font-size: .8rem; color: var(--mut); }
+
+
+/* 11. JANELA DE BACKUP ===================================================== */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(60, 10, 40, .55);
+}
+.modal.on { display: grid; }
+.modal > div {
+  width: 100%;
+  max-width: 560px;
+  padding: 1.2rem;
+  background: var(--card);
+  border: 2px solid var(--pk);
+  border-radius: 20px;
+}
+.modal p { font-size: .85rem; margin: .2rem 0 .6rem; }
+.modal textarea {
+  width: 100%;
+  height: 170px;
+  padding: .5rem;
+  font: 12px monospace;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+}
+
+
+/* 12. ACESSIBILIDADE ======================================================= */
+button:focus-visible, a:focus-visible {
+  outline: 3px solid var(--pk2);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

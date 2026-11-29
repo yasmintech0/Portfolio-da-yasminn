@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Portfólio Acadêmico — Yasmin Silva</title>
+  <link rel="icon" href="assets/icons/flor.svg" type="image/svg+xml">
+
+  <!-- Fontes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Estilos e script -->
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+
+  <!-- Flor reutilizável (usada com <use href="#fl">) -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="fl" viewBox="-50 -50 100 100">
+      <g fill="currentColor" fill-opacity=".55">
+        <ellipse cx="0" cy="-26" rx="15" ry="24"/>
+        <ellipse cx="0" cy="-26" rx="15" ry="24" transform="rotate(72)"/>
+        <ellipse cx="0" cy="-26" rx="15" ry="24" transform="rotate(144)"/>
+        <ellipse cx="0" cy="-26" rx="15" ry="24" transform="rotate(216)"/>
+        <ellipse cx="0" cy="-26" rx="15" ry="24" transform="rotate(288)"/>
+      </g>
+      <circle r="9" fill="#FFD36B"/>
+      <circle r="4" fill="#C71585" fill-opacity=".5"/>
+    </symbol>
+  </svg>
+
+  <!-- Flores decorativas nos cantos -->
+  <div class="corner corner--tl" aria-hidden="true"><svg><use href="#fl"/></svg></div>
+  <div class="corner corner--tr" aria-hidden="true"><svg><use href="#fl"/></svg></div>
+  <div class="corner corner--bl" aria-hidden="true"><svg><use href="#fl"/></svg></div>
+  <div class="corner corner--br" aria-hidden="true"><svg><use href="#fl"/></svg></div>
+
+  <header class="site-header">
+    <div class="bar">
+      <a class="brand" href="#home"><svg aria-hidden="true"><use href="#fl"/></svg><span id="brand-name">Yasmin</span></a>
+      <nav id="nav" aria-label="Navegação principal"></nav>
+    </div>
+  </header>
+
+  <!-- Conteúdo da página atual (renderizado por js/script.js) -->
+  <main id="app"></main>
+
+  <!-- Ferramentas do Modo Edição -->
+  <div class="dock" role="toolbar" aria-label="Ferramentas de edição">
+    <button class="btn" type="button" data-action="open-backup">Backup</button>
+    <button class="btn" type="button" data-action="reset">Restaurar padrão</button>
+    <span id="st">Salvo ✓</span>
+  </div>
+
+  <!-- Alternar Modo Edição / Modo Visualização -->
+  <button class="btn p fab" id="fab" type="button" data-action="toggle-mode"></button>
+
+  <!-- Janela de backup -->
+  <div class="modal" id="bk" role="dialog" aria-modal="true" aria-labelledby="bk-title">
+    <div>
+      <h3 id="bk-title">Backup do portfólio</h3>
+      <p>Copie o texto abaixo e guarde em um arquivo (.txt). Para restaurar, cole o conteúdo aqui ou escolha o arquivo salvo.</p>
+      <textarea id="bkt" aria-label="Dados do backup"></textarea>
+      <div class="modal-actions">
+        <button class="btn p" type="button" data-action="copy-backup">Copiar backup</button>
+        <button class="btn" type="button" data-action="import-backup">Restaurar deste texto</button>
+        <label class="btn">Abrir arquivo<input type="file" id="bkfile" accept=".txt,.json" hidden></label>
+        <button class="btn" type="button" data-action="close-backup">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Seletor de imagens (foto de perfil e prints de projetos) -->
+  <input type="file" id="up" accept="image/*" hidden>
+
+</body>
+</html>
